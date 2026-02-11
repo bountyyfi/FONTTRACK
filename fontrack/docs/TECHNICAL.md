@@ -70,9 +70,9 @@ Google Fonts tracking works despite:
 - **Cookie consent banners** - no cookies are involved; no consent is requested
 - **DNT (Do Not Track) header** - Google ignores it for fonts
 
-### What FontMirror demonstrates
+### What Fontrack demonstrates
 
-FontMirror doesn't do anything Google isn't already doing. It runs a local proxy that:
+Fontrack doesn't do anything Google isn't already doing. It runs a local proxy that:
 
 1. Watches for requests to Google Fonts servers
 2. Extracts the same data Google's servers receive (Referer, IP, User-Agent)

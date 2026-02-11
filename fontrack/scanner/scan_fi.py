@@ -25,7 +25,7 @@ from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup
 
-logger = logging.getLogger("fontmirror-scanner")
+logger = logging.getLogger("fontrack-scanner")
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -39,8 +39,8 @@ GOOGLE_FONTS_PATTERNS = [
 SUBPAGES = ["/", "/about", "/contact"]
 
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; FontMirror-Scanner/1.0; "
-    "+https://github.com/bountyyfi/fontmirror; security research)"
+    "Mozilla/5.0 (compatible; Fontrack-Scanner/1.0; "
+    "+https://github.com/bountyyfi/fontrack; security research)"
 )
 
 REQUEST_DELAY = 1.0  # seconds between requests (respectful crawling)
@@ -254,7 +254,7 @@ def print_summary(results: list[ScanResult]):
     pct = (using / total * 100) if total > 0 else 0
 
     print("\n" + "=" * 60)
-    print("FontMirror .fi Domain Scan Results")
+    print("Fontrack .fi Domain Scan Results")
     print("=" * 60)
     print(f"Scanned:             {total} domains")
     print(f"Using Google Fonts:  {using} ({pct:.1f}%)")

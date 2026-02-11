@@ -1,7 +1,7 @@
 /**
- * FontMirror Dashboard - WebSocket client
+ * Fontrack Dashboard - WebSocket client
  *
- * Connects to the FontMirror backend and displays intercepted
+ * Connects to the Fontrack backend and displays intercepted
  * Google Fonts requests in real-time, reconstructing browsing history.
  */
 

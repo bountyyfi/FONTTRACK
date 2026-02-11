@@ -1,5 +1,5 @@
 """
-FontMirror DNS Redirect Approach
+Fontrack DNS Redirect Approach
 
 Alternative to mitmproxy: runs a local DNS server that redirects
 fonts.googleapis.com and fonts.gstatic.com to a local reverse proxy.
@@ -24,10 +24,10 @@ fonts.googleapis.com. Options:
 
 Usage:
     # Option 1: Run DNS server (requires root for port 53)
-    sudo python proxy/fontmirror_dns.py --dns
+    sudo python proxy/fontrack_dns.py --dns
 
     # Option 2: Just the reverse proxy (use /etc/hosts to redirect)
-    python proxy/fontmirror_dns.py --proxy
+    python proxy/fontrack_dns.py --proxy
 
     /etc/hosts entries needed for Option 2:
     127.0.0.1   fonts.googleapis.com
@@ -46,7 +46,7 @@ import httpx
 from aiohttp import web
 from dnslib import QTYPE, RR, A, DNSHeader, DNSRecord
 
-logger = logging.getLogger("fontmirror-dns")
+logger = logging.getLogger("fontrack-dns")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(message)s")
 
 DASHBOARD_URL = "http://localhost:8888/api/log"
@@ -63,7 +63,7 @@ PROXY_PORT = 8080
 
 # --- DNS Server ---
 
-class FontMirrorDNS:
+class FontrackDNS:
     """Simple DNS server that redirects Google Fonts domains to localhost."""
 
     def __init__(self, port=DNS_PORT):
@@ -109,7 +109,7 @@ class FontMirrorDNS:
 # --- Reverse Proxy ---
 
 async def send_to_dashboard(referer, ip, user_agent, font_url):
-    """POST the intercepted request data to the FontMirror dashboard."""
+    """POST the intercepted request data to the Fontrack dashboard."""
     payload = {
         "referer": referer,
         "ip": ip,
@@ -174,7 +174,7 @@ def create_proxy_app():
 # --- Main ---
 
 def main():
-    parser = argparse.ArgumentParser(description="FontMirror DNS/Proxy")
+    parser = argparse.ArgumentParser(description="Fontrack DNS/Proxy")
     parser.add_argument("--dns", action="store_true", help="Run DNS server (requires root)")
     parser.add_argument("--proxy", action="store_true", help="Run reverse proxy only")
     parser.add_argument("--both", action="store_true", help="Run both DNS and proxy")
@@ -185,12 +185,12 @@ def main():
     if not (args.dns or args.proxy or args.both):
         parser.print_help()
         print("\nExample:")
-        print("  sudo python proxy/fontmirror_dns.py --both")
-        print("  python proxy/fontmirror_dns.py --proxy")
+        print("  sudo python proxy/fontrack_dns.py --both")
+        print("  python proxy/fontrack_dns.py --proxy")
         sys.exit(1)
 
     if args.dns or args.both:
-        dns_server = FontMirrorDNS(port=args.dns_port)
+        dns_server = FontrackDNS(port=args.dns_port)
         dns_thread = threading.Thread(target=dns_server.start, daemon=True)
         dns_thread.start()
         logger.info("DNS server started on port %d", args.dns_port)
