@@ -120,7 +120,6 @@ fontrack/
 ## Research
 
 **Bountyy Oy** - [https://bountyy.fi](https://bountyy.fi)
-Mihalis Haatainen
 
 Part of the **Invisible Web Attack Surface** research series:
 - [DeadPixel](https://github.com/bountyyfi/deadpixel) - Favicon tracking
