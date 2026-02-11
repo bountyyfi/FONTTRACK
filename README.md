@@ -1,10 +1,10 @@
-# FontMirror
+# Fontrack
 
-**Google Fonts is a passive surveillance network. FontMirror proves it.**
+**Google Fonts is a passive surveillance network. Fontrack proves it.**
 
 Every website using Google Fonts sends your full page URL to Google through the HTTP Referer header. Google Fonts is embedded on 50%+ of all websites. Google doesn't need Analytics, cookies, or tracking scripts. Your fonts already tell them everywhere you go.
 
-FontMirror intercepts font requests locally and reconstructs your complete browsing history in real-time, showing exactly what Google sees when you browse the web.
+Fontrack intercepts font requests locally and reconstructs your complete browsing history in real-time, showing exactly what Google sees when you browse the web.
 
 ## The problem
 
@@ -25,10 +25,10 @@ Source: [Google Fonts Privacy FAQ](https://developers.google.com/fonts/faq/priva
 pip install -r requirements.txt
 
 # Terminal 1: Start dashboard
-python fontmirror/dashboard/app.py
+python fontrack/dashboard/app.py
 
 # Terminal 2: Start proxy
-mitmdump -s fontmirror/proxy/fontmirror_mitm.py
+mitmdump -s fontrack/proxy/fontrack_mitm.py
 
 # Configure browser proxy to localhost:8080
 # Open http://localhost:8888
@@ -40,7 +40,7 @@ mitmdump -s fontmirror/proxy/fontmirror_mitm.py
 
 1. **mitmproxy** intercepts browser traffic and filters for requests to `fonts.googleapis.com` and `fonts.gstatic.com`
 2. For each font request, the addon extracts the **Referer header** (the page you're visiting) and metadata
-3. This data is sent to the **FontMirror dashboard** via local API
+3. This data is sent to the **Fontrack dashboard** via local API
 4. The dashboard displays your reconstructed browsing history in real-time via WebSocket
 
 The proxy does **not** modify or block any requests. Fonts load normally. The user experience is unchanged. We're observing what Google already sees.
@@ -49,17 +49,17 @@ For full technical details, see [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ## Alternative: DNS redirect approach
 
-For a zero-configuration demo (no browser proxy settings), FontMirror includes a DNS-based approach:
+For a zero-configuration demo (no browser proxy settings), Fontrack includes a DNS-based approach:
 
 ```bash
 # Option 1: Run both DNS server and reverse proxy
-sudo python fontmirror/proxy/fontmirror_dns.py --both
+sudo python fontrack/proxy/fontrack_dns.py --both
 
 # Option 2: Use /etc/hosts override + reverse proxy only
 # Add to /etc/hosts:
 #   127.0.0.1   fonts.googleapis.com
 #   127.0.0.1   fonts.gstatic.com
-python fontmirror/proxy/fontmirror_dns.py --proxy
+python fontrack/proxy/fontrack_dns.py --proxy
 ```
 
 ## The numbers
@@ -72,17 +72,17 @@ python fontmirror/proxy/fontmirror_dns.py --proxy
 
 ## Finnish scan results
 
-FontMirror includes a scanner for checking Google Fonts usage across Finnish websites:
+Fontrack includes a scanner for checking Google Fonts usage across Finnish websites:
 
 ```bash
 # Scan using built-in sample list
-python fontmirror/scanner/scan_fi.py --sample
+python fontrack/scanner/scan_fi.py --sample
 
 # Scan top N .fi domains from Tranco list
-python fontmirror/scanner/scan_fi.py --tranco 1000
+python fontrack/scanner/scan_fi.py --tranco 1000
 
 # Scan custom domain list
-python fontmirror/scanner/scan_fi.py --input domains.txt
+python fontrack/scanner/scan_fi.py --input domains.txt
 ```
 
 ## Defense
@@ -98,10 +98,10 @@ A German court ruled Google Fonts violates GDPR in January 2022. See [docs/GDPR.
 ## Project structure
 
 ```
-fontmirror/
+fontrack/
 ├── proxy/
-│   ├── fontmirror_mitm.py     # mitmproxy addon - intercepts font requests
-│   └── fontmirror_dns.py      # DNS redirect approach (alternative)
+│   ├── fontrack_mitm.py     # mitmproxy addon - intercepts font requests
+│   └── fontrack_dns.py      # DNS redirect approach (alternative)
 ├── dashboard/
 │   ├── app.py                 # FastAPI server with WebSocket
 │   └── static/
@@ -120,13 +120,12 @@ fontmirror/
 ## Research
 
 **Bountyy Oy** - [https://bountyy.fi](https://bountyy.fi)
-Mihalis Haatainen
 
 Part of the **Invisible Web Attack Surface** research series:
 - [DeadPixel](https://github.com/bountyyfi/deadpixel) - Favicon tracking
 - [ComfortSans](https://github.com/bountyyfi/ComfortSans) - Font ligature phishing
 - [GhostDirective](https://github.com/bountyyfi/ghostdirective) - AI metadata poisoning
-- [FontMirror](https://github.com/bountyyfi/fontmirror) - Google Fonts surveillance
+- [Fontrack](https://github.com/bountyyfi/fontrack) - Google Fonts surveillance
 
 ## License
 

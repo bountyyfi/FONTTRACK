@@ -135,4 +135,4 @@ After applying mitigations, verify with browser DevTools:
 3. Browse your site
 4. No requests should appear to `fonts.googleapis.com` or `fonts.gstatic.com`
 
-Or use FontMirror itself to verify - run the proxy and confirm no font requests are logged for your domain.
+Or use Fontrack itself to verify - run the proxy and confirm no font requests are logged for your domain.

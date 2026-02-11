@@ -1,9 +1,9 @@
 """
-FontMirror mitmproxy Addon
+Fontrack mitmproxy Addon
 
 Intercepts HTTP(S) traffic passing through mitmproxy, filters for requests
 to Google Fonts servers (fonts.googleapis.com and fonts.gstatic.com),
-extracts the Referer header, and sends the data to the FontMirror dashboard.
+extracts the Referer header, and sends the data to the Fontrack dashboard.
 
 This demonstrates what Google sees for every website using Google Fonts:
 a complete record of which pages the user visits, sent via the Referer header.
@@ -13,7 +13,7 @@ The user experience is completely unchanged. We're observing what Google
 already receives.
 
 Usage:
-    mitmdump -s proxy/fontmirror_mitm.py
+    mitmdump -s proxy/fontrack_mitm.py
 
 Configure your browser to use localhost:8080 as the HTTP/HTTPS proxy,
 or use system-wide proxy settings.
@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 
 import requests
 
-logger = logging.getLogger("fontmirror")
+logger = logging.getLogger("fontrack")
 
 GOOGLE_FONT_HOSTS = frozenset({
     "fonts.googleapis.com",
@@ -34,8 +34,8 @@ GOOGLE_FONT_HOSTS = frozenset({
 DASHBOARD_URL = "http://localhost:8888/api/log"
 
 
-class FontMirror:
-    """mitmproxy addon that logs Google Fonts requests to the FontMirror dashboard."""
+class Fontrack:
+    """mitmproxy addon that logs Google Fonts requests to the Fontrack dashboard."""
 
     def request(self, flow):
         host = flow.request.pretty_host
@@ -74,4 +74,4 @@ class FontMirror:
             logger.warning("Failed to send to dashboard: %s", e)
 
 
-addons = [FontMirror()]
+addons = [Fontrack()]

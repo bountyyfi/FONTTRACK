@@ -102,7 +102,7 @@ The Austrian Datenschutzbehörde (DSB) has issued several decisions supporting t
 
 ## Recommendations for Finnish organizations
 
-1. **Audit your websites** for Google Fonts usage (use FontMirror's scanner)
+1. **Audit your websites** for Google Fonts usage (use Fontrack's scanner)
 2. **Self-host fonts** to eliminate the data transfer entirely
 3. **Document your legal basis** if you continue using Google Fonts externally
 4. **Update privacy policies** to disclose Google Fonts data transmission

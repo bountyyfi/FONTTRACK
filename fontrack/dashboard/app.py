@@ -1,5 +1,5 @@
 """
-FontMirror Dashboard Server
+Fontrack Dashboard Server
 
 FastAPI server that receives font request logs from the mitmproxy addon,
 stores them in memory, and broadcasts to connected WebSocket clients in real-time.
@@ -22,7 +22,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-app = FastAPI(title="FontMirror Dashboard")
+app = FastAPI(title="Fontrack Dashboard")
 
 # In-memory storage
 log_entries: list[dict] = []
