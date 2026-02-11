@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FontMirror - Google Fonts Surveillance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="header-left">
+            <h1>FontMirror</h1>
+            <span class="subtitle">Simulating Google's view of your browsing</span>
+        </div>
+        <div class="header-right">
+            <span id="live-indicator" class="live-indicator offline">
+                <span class="live-dot"></span>
+                <span id="live-text">CONNECTING</span>
+            </span>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main">
+        <!-- Left panel: Browsing History -->
+        <section id="history-panel" class="panel">
+            <div class="panel-header">
+                <h2>Browsing History Reconstructed from Font Requests</h2>
+                <span id="entry-count" class="badge">0 entries</span>
+            </div>
+            <div id="history-list" class="history-list">
+                <div id="empty-state" class="empty-state">
+                    <p>Waiting for font requests...</p>
+                    <p class="dim">Browse websites that use Google Fonts to see your history appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right panel -->
+        <aside id="right-panel">
+            <!-- Stats -->
+            <section id="stats-panel" class="panel">
+                <div class="panel-header">
+                    <h2>Session Statistics</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-sites">0</div>
+                        <div class="stat-label">Unique Sites</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-pages">0</div>
+                        <div class="stat-label">Pages Tracked</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-requests">0</div>
+                        <div class="stat-label">Font Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-duration">0m</div>
+                        <div class="stat-label">Tracking Duration</div>
+                    </div>
+                </div>
+                <div id="top-domains" class="top-domains">
+                    <h3>Top Domains</h3>
+                    <div id="domain-bars"></div>
+                </div>
+            </section>
+
+            <!-- Raw HTTP view -->
+            <section id="raw-panel" class="panel">
+                <div class="panel-header">
+                    <h2>What Google Sees</h2>
+                </div>
+                <div id="raw-view" class="raw-view">
+                    <pre id="raw-request" class="raw-request">Waiting for first request...</pre>
+                </div>
+                <div class="raw-explanation">
+                    <p>Every Google Fonts request includes the <span class="highlight-referer">Referer</span> header, revealing the exact page you're visiting.</p>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
