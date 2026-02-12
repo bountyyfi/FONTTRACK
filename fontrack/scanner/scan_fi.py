@@ -60,18 +60,25 @@ def extract_font_families(html: str) -> list[str]:
     """Extract Google Font family names from HTML content."""
     families = set()
 
-    # Match family= parameter in Google Fonts URLs
+    # Match each family= parameter in Google Fonts URLs
+    # Works for both CSS1 (?family=Roboto|Open+Sans) and CSS2 (&family=X&family=Y)
     pattern = re.compile(
-        r"fonts\.googleapis\.com/css2?\?[^\"'\s]*family=([^&\"'\s]+)",
+        r"family=([^&\"'\s]+)",
         re.IGNORECASE,
     )
-    for match in pattern.finditer(html):
-        raw = match.group(1)
-        # Handle multiple families separated by |
-        for fam in raw.split("|"):
-            name = fam.split(":")[0].replace("+", " ")
-            if name:
-                families.add(name)
+    # Only extract from lines that reference Google Fonts
+    for line in html.split("\n"):
+        if not re.search(r"fonts\.googleapis\.com", line, re.IGNORECASE):
+            continue
+        for match in pattern.finditer(line):
+            raw = match.group(1)
+            # Handle multiple families separated by |
+            for fam in raw.split("|"):
+                name = fam.split(":")[0].replace("+", " ").replace("%20", " ")
+                # Strip URL-encoded weight/style suffixes
+                name = re.split(r"%[0-9A-Fa-f]{2}", name)[0].strip()
+                if name:
+                    families.add(name)
 
     return sorted(families)
 
