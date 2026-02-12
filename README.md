@@ -72,10 +72,24 @@ python fontrack/proxy/fontrack_dns.py --proxy
 
 ## Finnish scan results
 
-Fontrack includes a scanner for checking Google Fonts usage across Finnish websites:
+We scanned **1,001 top Finnish (.fi) domains** across media, government, municipalities, education, healthcare, finance, retail, and more.
+
+**Result: 204 out of 1,001 domains (20.4%) use Google Fonts.**
+
+One in five Finnish websites silently sends your browsing data to Google through font requests. Notable findings:
+
+- **Municipal websites**: vantaa.fi, kouvola.fi, joensuu.fi, seinajoki.fi, mikkeli.fi and 30+ other Finnish cities
+- **Government agencies**: ilmatieteenlaitos.fi, kansalliskirjasto.fi, finanssivalvonta.fi, luke.fi
+- **Healthcare**: diacor.fi, apteekki.fi, kaypahoito.fi, terveyskirjasto.fi, fimnet.fi
+- **Media**: kauppalehti.fi, kaleva.fi, tivi.fi, liiga.fi
+- **Political parties**: kokoomus.fi, keskusta.fi, vihreat.fi, perussuomalaiset.fi
+
+The most commonly loaded Google Fonts across Finnish sites: **Open Sans**, **Roboto**, **Montserrat**, **Lato**, **Poppins**, and **Source Sans Pro**.
+
+Full results: [`fontrack/scanner/results/scan_results.csv`](fontrack/scanner/results/scan_results.csv)
 
 ```bash
-# Scan using built-in sample list
+# Run the scanner yourself
 python fontrack/scanner/scan_fi.py --sample
 
 # Scan top N .fi domains from Tranco list
